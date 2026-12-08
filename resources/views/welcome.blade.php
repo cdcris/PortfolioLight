@@ -34,8 +34,10 @@
                 <div class="hero-intro">
                     <div class="bio">
                         <header class="identity">
-                            <h1 id="profile-name">{{ config('portfolio.name') }}</h1>
-                            <p>{{ config('portfolio.role') }}</p>
+                            <h1 id="profile-name">
+                                {{ config('portfolio.name') }}
+                                <span class="profile-role">{{ config('portfolio.role') }}</span>
+                            </h1>
                             <div class="mt-3 flex flex-nowrap items-center justify-center gap-x-4 md:justify-start">
                                 <img src="{{ asset('images/portfolio/logo_python.png') }}" alt="Python" class="block h-10 w-auto object-contain">
                                 <img src="{{ asset('images/portfolio/logo_rust.png') }}" alt="Rust" class="block h-10 w-auto object-contain">
@@ -145,7 +147,8 @@
                                         @endforeach
                                     </ul>
                                     @isset($entry['project_route'])
-                                        <a class="mt-4 inline-block underline underline-offset-4" href="{{ route($entry['project_route'], absolute: false) }}">{{ $entry['project_title'] }}</a>
+                                        <h4 class="mt-4 font-semibold">Academic project</h4>
+                                        <a class="mt-1 inline-block underline underline-offset-4" href="{{ route($entry['project_route'], absolute: false) }}">{{ $entry['project_title'] }}</a>
                                     @endisset
                                 </div>
                             </li>
