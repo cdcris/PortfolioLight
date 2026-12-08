@@ -100,16 +100,13 @@
                             </header>
                             <h3 id="{{ $project['id'] }}-title">{{ $project['headline'] }}</h3>
                             <p>{{ $project['overview'] }}</p>
+                            <a class="mt-4 inline-block font-semibold underline underline-offset-4" href="{{ route('work.'.$kind, absolute: false) }}">Read the {{ $project['brand'] }} case study <span aria-hidden="true">→</span></a>
                         </div>
                         <figure class="case-figure">
                             <div class="case-art" role="img" aria-label="{{ $project['caption'] }}">
                                 @include('portfolio.preview', ['kind' => $kind])
                             </div>
-                            <figcaption>{{ $project['caption'] }}. Illustrative data.</figcaption>
                         </figure>
-                        <div class="reading-column">
-                            <a class="font-semibold underline underline-offset-4" href="{{ route('work.'.$kind, absolute: false) }}">Read the {{ $project['brand'] }} case study <span aria-hidden="true">→</span></a>
-                        </div>
                     </article>
                 @endforeach
             </section>
