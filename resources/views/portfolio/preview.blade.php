@@ -44,12 +44,12 @@
                     <svg viewBox="0 0 220 80" preserveAspectRatio="none" focusable="false"><path class="signal-gridline" d="M0 8H220 M0 39H220 M0 70H220"/><path class="signal-dashed" d="M0 28 C25 27 26 39 47 38 S71 22 88 31 S115 46 136 43 S175 58 197 51 L220 55"/><path class="signal-trend" d="M0 68 C20 70 26 52 45 56 S73 37 91 39 S116 18 133 27 S158 21 175 24 S197 7 220 4"/></svg>
                 </div>
                 <div class="signal-months"><span>Jan</span><span>Mar</span><span>Jun</span></div>
-                <div class="signal-summary"><span>Period change</span><b>↗ 18.4%</b></div>
+                <div class="signal-summary"><span>Illustrative change</span><b>↗ 18.4%</b></div>
             </div>
             @break
         @case('defense')
             <div class="sentry-console">
-                <div class="sentry-top"><strong><i></i> Sentry</strong><span>Network / Overview</span><b>● &nbsp; Live</b></div>
+                <div class="sentry-top"><strong><i></i> Sentry</strong><span>Network / Overview</span><b>Illustrative data</b></div>
                 <div class="sentry-body">
                     <div class="sentry-sidebar"><span class="preview-label">Workspace</span><b>◉ &nbsp; Overview</b><span>▤ &nbsp; Traffic log</span><span>◇ &nbsp; Bot rules</span><span>⊞ &nbsp; Sources</span><small>Region<br><strong>All regions</strong></small></div>
                     <div class="sentry-main"><div class="sentry-heading"><strong>Traffic overview</strong><span>Last 24 hours ⌄</span></div>

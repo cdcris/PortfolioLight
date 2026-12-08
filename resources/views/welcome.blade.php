@@ -1,15 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#ffffff">
-        <meta name="description" content="{{ config('portfolio.name') }}’s design portfolio. Four concept projects exploring AI, research, and automation.">
-        <title>{{ config('portfolio.name') }} | {{ config('portfolio.role') }}</title>
-        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121212'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='43' font-family='Arial,sans-serif' font-weight='700' fill='white'%3E{{ rawurlencode(e(mb_substr(config('portfolio.name'), 0, 1))) }}%3C/text%3E%3C/svg%3E">
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body>
+@extends('layouts.portfolio', [
+    'title' => config('portfolio.name'),
+    'subtitle' => config('portfolio.role'),
+    'description' => config('portfolio.name').' is a freelance AI engineer building AI applications and automating workflows. Explore project studies in retrieval, competitive research, and automation.',
+])
+
+@push('structured-data')
+    @if (config('portfolio.search_console_token'))
+        <meta name="google-site-verification" content="{{ config('portfolio.search_console_token') }}">
+    @endif
+    @php
+        $profileUrl = \App\PortfolioUrl::forRoute('home');
+        $profile = [
+            '@context' => 'https://schema.org',
+            '@type' => 'ProfilePage',
+            'url' => $profileUrl,
+            'mainEntity' => array_filter([
+                '@type' => 'Person',
+                '@id' => $profileUrl.'#profile-name',
+                'name' => config('portfolio.name'),
+                'jobTitle' => config('portfolio.role'),
+                'image' => $profileUrl.'images/portfolio/cris.webp',
+                'sameAs' => array_values(config('portfolio.profiles')),
+            ]),
+        ];
+    @endphp
+    <script type="application/ld+json">{!! \Illuminate\Support\Js::encode($profile) !!}</script>
+@endpush
+
+@section('content')
         <a href="#selected-work" class="skip-link">Skip to selected work</a>
         <main id="top">
             <section class="hero" aria-labelledby="profile-name">
@@ -25,8 +43,8 @@
                             </div>
                         </header>
                         <div class="bio-copy">
-                            <p>Hello there! My name is {{ config('portfolio.name') }} and I'm an {{ config('portfolio.role') }} who builds the systems that let you do less and get more done.</p>
-                            <p>In my 4 years of experience, I have built and deployed AI-powered applications, integrated them into existing systems and tools, automated manual workflows end to end, and worked with teams across startups, research, and institutions.</p>
+                            <p>I'm {{ config('portfolio.name') }}, a freelance AI engineer. I build AI applications, integrate them into existing tools, and automate manual workflows.</p>
+                            <p>I started freelance software development in 2021 and moved into AI engineering in 2024. The projects below explore how teams can check an answer, research a market, and review an automated decision.</p>
                         </div>
                         @include('portfolio.contact-links', ['label' => 'Portfolio links'])
                     </div>
@@ -82,17 +100,15 @@
                             </header>
                             <h3 id="{{ $project['id'] }}-title">{{ $project['headline'] }}</h3>
                             <p>{{ $project['overview'] }}</p>
-                            <p>{{ $project['approach'] }}</p>
                         </div>
                         <figure class="case-figure">
                             <div class="case-art" role="img" aria-label="{{ $project['caption'] }}">
                                 @include('portfolio.preview', ['kind' => $kind])
                             </div>
-                            <figcaption>{{ $project['caption'] }}</figcaption>
+                            <figcaption>{{ $project['caption'] }}. Illustrative data.</figcaption>
                         </figure>
                         <div class="reading-column">
-                            <h4>{{ $project['detail'] }}</h4>
-                            <p>{{ $project['reflection'] }}</p>
+                            <a class="font-semibold underline underline-offset-4" href="{{ route('work.'.$kind, absolute: false) }}">Read the {{ $project['brand'] }} case study <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
                 @endforeach
@@ -130,6 +146,9 @@
                                         <li>{{ $item }}</li>
                                     @endforeach
                                 </ul>
+                                @isset($entry['project_route'])
+                                    <a class="mt-4 inline-block underline underline-offset-4" href="{{ route($entry['project_route'], absolute: false) }}">{{ $entry['project_title'] }}</a>
+                                @endisset
                             </div>
                         </li>
                     @endforeach
@@ -137,11 +156,12 @@
             </section>
         </main>
         <footer class="page-footer text-center">
-            <p class="handwriting">Want to chat? Say hi!</p>
+            @if (config('portfolio.contact_email') || config('portfolio.profiles'))
+                <p class="handwriting">Want to chat? Say hi!</p>
+            @endif
             @include('portfolio.contact-links', ['label' => 'Footer links'])
             <small>© {{ config('portfolio.name') }} {{ now()->year }}</small>
         </footer>
         <a class="back-to-top pill" data-back-to-top href="#top" hidden>Back to top <span aria-hidden="true">↑</span></a>
         @include('portfolio.intro')
-    </body>
-</html>
+@endsection
