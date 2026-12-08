@@ -114,46 +114,48 @@
                 @endforeach
             </section>
 
-            <section id="experience" class="experience reading-column" aria-labelledby="experience-title">
-                <h2 id="experience-title" class="section-title handwriting">Work Experience</h2>
-                <ol>
-                    @foreach (config('portfolio.experience') as $position)
-                        <li class="experience-row">
-                            <strong>{{ $position['years'] }}</strong>
-                            <div>
-                                <h3>{{ $position['role'] }}</h3>
-                                <strong>{{ $position['studio'] }}</strong>
-                                <p>{{ $position['description'] }}</p>
-                            </div>
-                        </li>
-                    @endforeach
-                </ol>
-            </section>
+            <div class="resume-grid mx-auto grid max-w-[912px] gap-y-24 px-(--gutter) lg:max-w-[1240px] lg:grid-cols-2 lg:gap-x-12">
+                <section id="experience" class="experience" aria-labelledby="experience-title">
+                    <h2 id="experience-title" class="section-title handwriting">Work Experience</h2>
+                    <ol>
+                        @foreach (config('portfolio.experience') as $position)
+                            <li class="experience-row">
+                                <strong>{{ $position['years'] }}</strong>
+                                <div>
+                                    <h3>{{ $position['role'] }}</h3>
+                                    <strong>{{ $position['studio'] }}</strong>
+                                    <p>{{ $position['description'] }}</p>
+                                </div>
+                            </li>
+                        @endforeach
+                    </ol>
+                </section>
 
-            <section id="education" class="experience reading-column" aria-labelledby="education-title">
-                <h2 id="education-title" class="section-title handwriting">Education</h2>
-                <ol>
-                    @foreach (config('portfolio.education') as $entry)
-                        <li class="experience-row grid-cols-[minmax(0,1fr)_auto]">
-                            <strong class="self-center">{{ $entry['years'] }}</strong>
-                            <img src="{{ asset('images/portfolio/'.$entry['logo']) }}" alt="" width="64" height="64" loading="lazy" class="size-14 object-contain drop-shadow-md sm:size-16">
-                            <div class="col-span-2">
-                                <h3>{{ $entry['title'] }}</h3>
-                                <strong class="mt-2 block">{{ $entry['school'] }}</strong>
-                                <h4 class="mt-4 font-semibold">{{ $entry['heading'] }}</h4>
-                                <ul class="mt-1 list-disc space-y-1 pl-5">
-                                    @foreach ($entry['items'] as $item)
-                                        <li>{{ $item }}</li>
-                                    @endforeach
-                                </ul>
-                                @isset($entry['project_route'])
-                                    <a class="mt-4 inline-block underline underline-offset-4" href="{{ route($entry['project_route'], absolute: false) }}">{{ $entry['project_title'] }}</a>
-                                @endisset
-                            </div>
-                        </li>
-                    @endforeach
-                </ol>
-            </section>
+                <section id="education" class="experience" aria-labelledby="education-title">
+                    <h2 id="education-title" class="section-title handwriting">Education</h2>
+                    <ol>
+                        @foreach (config('portfolio.education') as $entry)
+                            <li class="experience-row grid-cols-[minmax(0,1fr)_auto]">
+                                <strong class="self-center">{{ $entry['years'] }}</strong>
+                                <img src="{{ asset('images/portfolio/'.$entry['logo']) }}" alt="" width="64" height="64" loading="lazy" class="size-14 object-contain drop-shadow-md sm:size-16">
+                                <div class="col-span-2">
+                                    <h3>{{ $entry['title'] }}</h3>
+                                    <strong class="mt-2 block">{{ $entry['school'] }}</strong>
+                                    <h4 class="mt-4 font-semibold">{{ $entry['heading'] }}</h4>
+                                    <ul class="mt-1 list-disc space-y-1 pl-5">
+                                        @foreach ($entry['items'] as $item)
+                                            <li>{{ $item }}</li>
+                                        @endforeach
+                                    </ul>
+                                    @isset($entry['project_route'])
+                                        <a class="mt-4 inline-block underline underline-offset-4" href="{{ route($entry['project_route'], absolute: false) }}">{{ $entry['project_title'] }}</a>
+                                    @endisset
+                                </div>
+                            </li>
+                        @endforeach
+                    </ol>
+                </section>
+            </div>
         </main>
         <footer class="page-footer text-center">
             @if (config('portfolio.contact_email') || config('portfolio.profiles'))
